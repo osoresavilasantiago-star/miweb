@@ -1,0 +1,461 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Casa Brasa Cocina</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { rosa:'#F6C9D5', fondo:'#FFF1F4', polvo:'#E8A9BA', gris:'#F2F2F2', tinta:'#252525', vino:'#8A3350' },
+  fontFamily: { display:['Fraunces','Georgia','serif'], sans:['"Hanken Grotesk"','system-ui','sans-serif'] }
+}}};
+</script>
+<style>
+  :root { --bg:#ffffff; --fg:#252525; }
+  body { background:var(--bg); color:var(--fg); font-family:'Hanken Grotesk',system-ui,sans-serif; padding-block:0;
+    padding-left:max(0px, env(safe-area-inset-left,0px)); padding-right:max(0px, env(safe-area-inset-right,0px)); }
+  .wrap { max-width:1280px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); }
+  .lift { transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+  .lift:hover { transform:translateY(-4px); box-shadow:0 14px 30px -14px rgba(138,51,80,.35); }
+  .zoom svg, .zoom > div { transition:transform .6s cubic-bezier(.2,.7,.2,1); }
+  .group:hover .zoom svg, .group:hover .zoom > div { transform:scale(1.05); }
+  .btn { transition:background .25s, color .25s, transform .15s; }
+  .btn:active { transform:scale(.97); }
+  .fade { animation:fade .45s ease both; }
+  @keyframes fade { from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+  .no-scroll { overflow:hidden; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline:2px solid #8A3350; outline-offset:2px; }
+  .strike { text-decoration:line-through; }
+  @media (prefers-reduced-motion: reduce) { *{ animation:none!important; transition:none!important; } }
+</style>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js" crossorigin="anonymous" onerror="window.__fail=(window.__fail||[]).concat('react.production.min.js')"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous" onerror="window.__fail=(window.__fail||[]).concat('react-dom.production.min.js')"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" crossorigin="anonymous" onerror="window.__fail=(window.__fail||[]).concat('lucide.min.js')"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js" crossorigin="anonymous" onerror="window.__fail=(window.__fail||[]).concat('htm.umd.js')"></script>
+<script>
+(function(){
+  function show(msg){ var b=document.getElementById('cb-err'); if(!b){ b=document.createElement('pre'); b.id='cb-err'; b.style.cssText='position:fixed;z-index:99999;left:0;right:0;top:0;margin:0;padding:12px 16px;white-space:pre-wrap;background:#fff3cd;color:#252525;font:12px/1.4 ui-monospace,monospace;max-height:50vh;overflow:auto'; document.body.appendChild(b);} b.textContent+=String(msg)+'\n'; }
+  window.addEventListener('error',function(e){ show((e.message||'Error')+(e.filename?' @ '+e.filename+':'+e.lineno:'')+(e.error&&e.error.stack?'\n'+e.error.stack:'')); });
+  window.addEventListener('unhandledrejection',function(e){ show('Promesa rechazada: '+(e.reason&&e.reason.message||e.reason)); });
+  var miss=[]; if(typeof React==='undefined')miss.push('React'); if(typeof ReactDOM==='undefined')miss.push('ReactDOM'); if(typeof htm==='undefined')miss.push('htm'); if(typeof tailwind==='undefined')miss.push('Tailwind');
+  if(typeof lucide==='undefined'){ window.lucide={icons:{}}; }
+  window.addEventListener('load',function(){ var m=[]; if(typeof React==='undefined')m.push('React'); if(typeof ReactDOM==='undefined')m.push('ReactDOM'); if(typeof htm==='undefined')m.push('htm');  if(typeof lucide==='undefined'||!lucide.icons||!Object.keys(lucide.icons).length)m.push('lucide'); if(m.length||window.__fail) show('Faltan: '+m.join(', ')+' | bloqueadas: '+(window.__fail||[]).join(', ')+' | root vacío: '+(!document.getElementById('root').children.length)); });
+})();
+</script>
+<script>
+const { useState, useEffect, useMemo, useRef, useCallback } = React;
+const html = htm.bind(React.createElement);
+
+const CATEGORIES = [
+  { id:'utensilios', name:'Utensilios de cocina', tone:'#F6C9D5' },
+  { id:'ollas', name:'Ollas y sartenes', tone:'#E8A9BA' },
+  { id:'cuchillos', name:'Cuchillos y tablas', tone:'#F2F2F2' },
+  { id:'reposteria', name:'Repostería', tone:'#FFE3EA' },
+  { id:'electro', name:'Electrodomésticos', tone:'#F6C9D5' },
+  { id:'organizacion', name:'Organización y almacenamiento', tone:'#FFF1F4' },
+  { id:'accesorios', name:'Accesorios de cocina', tone:'#E8A9BA' },
+];
+
+// kind decide el dibujo; precio en pesos argentinos; off = % de descuento (0 si no hay)
+const P = (id, name, cat, kind, price, off, desc, feats, stock) => ({ id, name, cat, kind, price, off, desc, feats, stock });
+const PRODUCTS = [
+  P(1,'Set de 5 espátulas de silicona','utensilios','spatula',18900,25,'Cinco espátulas resistentes al calor hasta 230 °C, con mango de acero inoxidable y cabezal que no raya las superficies antiadherentes.',['Silicona de grado alimenticio','Apto lavavajillas','Mango de acero inoxidable','Colores rosa y blanco'],24),
+  P(2,'Cucharón y espumadera de acero','utensilios','ladle',14500,0,'Dúo de acero inoxidable pulido con agarre ergonómico y gancho para colgar.',['Acero inoxidable 18/10','Largo 33 cm','Gancho para colgar','Apto lavavajillas'],40),
+  P(3,'Pinzas de cocina con traba','utensilios','tongs',9800,15,'Pinzas con traba de un toque y puntas de silicona para servir y dar vuelta sin dañar la comida.',['Traba de un toque','Puntas de silicona','Largo 30 cm','Acero inoxidable'],31),
+  P(4,'Sartén antiadherente 26 cm','ollas','pan',46900,30,'Sartén de aluminio forjado con revestimiento cerámico libre de PFOA, base apta para todas las hornallas.',['Revestimiento cerámico','Apta inducción','Mango removible','Diámetro 26 cm'],12),
+  P(5,'Olla de hierro esmaltado 24 cm','ollas','pot',89900,20,'Cocotte de hierro fundido esmaltado, ideal para guisos largos. Retiene el calor y pasa del fuego al horno.',['Capacidad 4,2 litros','Esmalte rosa empolvado','Apta horno hasta 260 °C','Tapa con perilla de acero'],8),
+  P(6,'Set de ollas de acero (3 piezas)','ollas','pot2',124000,35,'Tres ollas de acero inoxidable con fondo triple capa y tapas de vidrio templado.',['Fondo triple capa','Tapas de vidrio','Apto inducción','Incluye 16, 18 y 20 cm'],6),
+  P(7,'Cuchillo de chef 20 cm','cuchillos','knife',38500,0,'Hoja de acero alemán forjado con filo de 15° y mango balanceado. Para cortar, picar y filetear.',['Acero inoxidable alemán','Hoja de 20 cm','Mango antideslizante','Incluye funda'],15),
+  P(8,'Tabla de bambú con canaleta','cuchillos','board',22700,10,'Tabla de bambú macizo con canaleta para jugos y asas laterales. No retiene olores.',['Bambú macizo','40 × 28 cm','Canaleta para jugos','Lavable a mano'],27),
+  P(9,'Set de 3 cuchillos con tabla','cuchillos','knives',52900,40,'Cuchillo de chef, de pan y mondador, con tabla de bambú a juego y soporte.',['3 cuchillos y 1 tabla','Hojas de acero inoxidable','Soporte incluido','Mango rosa mate'],10),
+  P(10,'Set de 12 cortantes para galletitas','reposteria','cutters',11900,0,'Cortantes de acero inoxidable con formas de flor, corazón, estrella y más.',['12 formas','Acero inoxidable','Bordes seguros','Estuche incluido'],50),
+  P(11,'Batidor de varillas profesional','reposteria','whisk',8900,20,'Batidor de 12 varillas para claras, crema y masas livianas. Mango con agarre suave.',['12 varillas','Largo 30 cm','Acero inoxidable','Apto lavavajillas'],44),
+  P(12,'Molde de bizcochuelo 22 cm','reposteria','cake',16400,25,'Molde desmontable con base antiadherente, para tortas, cheesecakes y budines.',['Base desmontable','Antiadherente','Diámetro 22 cm','Acero al carbono'],19),
+  P(13,'Batidora de mano 500 W','electro','mixer',67500,30,'Batidora con cinco velocidades, función turbo y accesorios de acero para amasar y batir.',['Potencia 500 W','5 velocidades + turbo','Accesorios de acero','Cable de 1,5 m'],14),
+  P(14,'Tostadora de 2 ranuras','electro','toaster',58900,15,'Tostadora con siete niveles de dorado, función descongelar y bandeja recoge migas.',['7 niveles de dorado','Función descongelar','Bandeja extraíble','Color rosa mate'],9),
+  P(15,'Hervidor eléctrico 1,7 L','electro','kettle',49900,0,'Hervidor de acero con corte automático y base giratoria 360°. Hierve en menos de tres minutos.',['Capacidad 1,7 litros','Corte automático','Base giratoria','Potencia 2200 W'],17),
+  P(16,'Set de 6 frascos herméticos','organizacion','jars',27800,20,'Frascos de vidrio con tapa de bambú y cierre hermético para harinas, cereales y legumbres.',['Vidrio borosilicato','Tapa de bambú','6 tamaños','Apto freezer'],33),
+  P(17,'Organizador de cajón ajustable','organizacion','drawer',19400,10,'Bandeja de bambú extensible para ordenar cubiertos y utensilios en cajones de distintos anchos.',['Extensible 30 a 48 cm','Bambú natural','5 compartimentos','No requiere instalación'],21),
+  P(18,'Soporte para utensilios de cerámica','organizacion','crock',12300,0,'Soporte de cerámica esmaltada para tener a mano espátulas, cucharas y batidores.',['Cerámica esmaltada','Altura 15 cm','Base antideslizante','Rosa empolvado'],36),
+  P(19,'Delantal de lino con bolsillo','accesorios','apron',21600,20,'Delantal de lino lavado con tiras largas ajustables y bolsillo frontal amplio.',['Lino lavado','Talle único ajustable','Bolsillo frontal','Rosa palo'],25),
+  P(20,'Set de 3 repasadores de algodón','accesorios','towels',9400,0,'Tres repasadores de algodón con tejido waffle de alta absorción, colgador incluido.',['Algodón 100%','45 × 65 cm','Tejido waffle','Lavables a máquina'],60),
+  P(21,'Guantes de silicona para horno','accesorios','mitts',13200,35,'Par de guantes de silicona con interior de algodón, resistentes hasta 260 °C y antideslizantes.',['Resisten 260 °C','Interior de algodón','Antideslizantes','Par'],18),
+];
+
+const INSPIRATION = [
+  { id:'i1', title:'Cocina clara y despejada', text:'Frascos a la vista y tabla de bambú para cocinar sin desorden.', tone:'#FFF1F4', items:[16,8,18] },
+  { id:'i2', title:'Mesada de repostería', text:'Todo lo necesario para una tarde de bizcochuelos y galletitas.', tone:'#F6C9D5', items:[11,12,10] },
+  { id:'i3', title:'Guisos de domingo', text:'Hierro esmaltado, cucharón y un buen delantal.', tone:'#E8A9BA', items:[5,2,19] },
+];
+
+const money = n => '$' + Math.round(n).toLocaleString('es-AR');
+const finalPrice = p => Math.round(p.price * (1 - p.off / 100));
+const byId = id => PRODUCTS.find(p => p.id === id);
+const catName = id => (CATEGORIES.find(c => c.id === id) || {}).name || '';
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+// Ilustraciones vectoriales de producto (viewBox 200x200)
+const C = { steel:'#C9CED2', steelD:'#9AA2A8', pink:'#E8A9BA', pinkD:'#C97F95', pinkL:'#F6C9D5', white:'#FFFFFF', wood:'#D9B98A', woodD:'#B8935F', ink:'#3A3A3A', cream:'#FFF8F5' };
+const ART = {
+  spatula: () => html`<g><rect x="40" y="150" width="120" height="8" rx="4" fill=${C.pinkD} opacity=".25"/>${[0,1,2].map(i=>html`<g key=${i} transform=${`rotate(${-18+i*18} 100 170)`}><rect x="94" y="80" width="12" height="90" rx="6" fill=${C.steel}/><path d="M80 80 Q80 30 100 28 Q120 30 120 80 Z" fill=${[C.pink,C.white,C.pinkL][i]} stroke=${C.pinkD} stroke-width="1.5"/></g>`)}</g>`,
+  ladle: () => html`<g><rect x="96" y="30" width="8" height="110" rx="4" fill=${C.steel} transform="rotate(14 100 100)"/><circle cx="70" cy="150" r="30" fill=${C.steelD}/><circle cx="70" cy="150" r="24" fill=${C.steel}/><rect x="135" y="30" width="8" height="120" rx="4" fill=${C.steel} transform="rotate(-6 140 90)"/><ellipse cx="146" cy="160" rx="22" ry="12" fill=${C.steel}/>${[0,1,2].map(i=>html`<circle key=${i} cx=${138+i*8} cy="160" r="2" fill=${C.steelD}/>`)}</g>`,
+  tongs: () => html`<g><path d="M70 30 L96 170 L112 170 L100 30 Z" fill=${C.steel}/><path d="M130 30 L104 170 L88 170 L100 30 Z" fill=${C.steelD}/><rect x="84" y="160" width="32" height="16" rx="8" fill=${C.pink}/><rect x="90" y="52" width="20" height="26" rx="6" fill=${C.pinkL}/></g>`,
+  pan: () => html`<g><ellipse cx="90" cy="120" rx="64" ry="22" fill=${C.ink} opacity=".12"/><ellipse cx="90" cy="100" rx="64" ry="24" fill=${C.pinkD}/><ellipse cx="90" cy="96" rx="58" ry="20" fill=${C.cream}/><ellipse cx="90" cy="96" rx="48" ry="15" fill=${C.pinkL}/><rect x="150" y="92" width="44" height="10" rx="5" fill=${C.ink}/></g>`,
+  pot: () => html`<g><ellipse cx="100" cy="168" rx="66" ry="10" fill=${C.ink} opacity=".1"/><rect x="36" y="84" width="128" height="78" rx="24" fill=${C.pink}/><rect x="36" y="84" width="128" height="22" fill=${C.pinkD} opacity=".35"/><path d="M40 84 Q100 40 160 84 Z" fill=${C.pinkL}/><circle cx="100" cy="52" r="8" fill=${C.steel}/><rect x="22" y="104" width="18" height="10" rx="5" fill=${C.steelD}/><rect x="160" y="104" width="18" height="10" rx="5" fill=${C.steelD}/></g>`,
+  pot2: () => html`<g><rect x="20" y="104" width="60" height="56" rx="8" fill=${C.steel}/><path d="M22 104 Q50 80 78 104 Z" fill=${C.cream} stroke=${C.steelD}/><rect x="70" y="80" width="64" height="80" rx="8" fill=${C.steelD}/><path d="M72 80 Q102 52 132 80 Z" fill=${C.cream} stroke=${C.steel}/><rect x="124" y="56" width="62" height="104" rx="8" fill=${C.steel}/><path d="M126 56 Q155 28 184 56 Z" fill=${C.cream} stroke=${C.steelD}/><circle cx="155" cy="30" r="4" fill=${C.pinkD}/></g>`,
+  knife: () => html`<g transform="rotate(-35 100 100)"><path d="M20 96 L130 90 Q150 100 130 112 L20 108 Z" fill=${C.steel}/><path d="M20 108 L130 112 Q150 100 130 90" fill="none" stroke=${C.steelD} stroke-width="2"/><rect x="128" y="88" width="66" height="26" rx="13" fill=${C.pink}/><circle cx="150" cy="101" r="2.5" fill=${C.white}/><circle cx="170" cy="101" r="2.5" fill=${C.white}/></g>`,
+  board: () => html`<g><rect x="30" y="52" width="140" height="96" rx="16" fill=${C.wood}/><rect x="30" y="52" width="140" height="96" rx="16" fill="none" stroke=${C.woodD} stroke-width="2"/><rect x="44" y="66" width="112" height="68" rx="10" fill="none" stroke=${C.woodD} stroke-width="1.5" opacity=".6"/><circle cx="170" cy="100" r="9" fill=${C.cream} stroke=${C.woodD} stroke-width="2"/><circle cx="100" cy="100" r="16" fill=${C.pinkL}/><circle cx="100" cy="100" r="9" fill=${C.pink}/></g>`,
+  knives: () => html`<g><rect x="30" y="118" width="140" height="48" rx="10" fill=${C.wood}/>${[0,1,2].map(i=>html`<g key=${i} transform=${`translate(${40+i*36} 0)`}><path d="M10 30 L22 30 L28 112 L8 112 Z" fill=${C.steel}/><rect x="6" y="104" width="24" height="26" rx="8" fill=${C.pink}/></g>`)}</g>`,
+  cutters: () => html`<g><path d="M100 40 L116 78 L158 82 L126 108 L136 150 L100 128 L64 150 L74 108 L42 82 L84 78 Z" fill="none" stroke=${C.steelD} stroke-width="6" stroke-linejoin="round"/><path d="M100 150 C60 120 50 96 74 86 C88 80 98 90 100 98 C102 90 112 80 126 86 C150 96 140 120 100 150Z" fill=${C.pink} opacity=".0"/><circle cx="100" cy="100" r="20" fill=${C.pinkL}/></g>`,
+  whisk: () => html`<g><rect x="92" y="120" width="16" height="64" rx="8" fill=${C.pink}/><ellipse cx="100" cy="76" rx="42" ry="58" fill="none" stroke=${C.steelD} stroke-width="3"/><ellipse cx="100" cy="76" rx="26" ry="58" fill="none" stroke=${C.steel} stroke-width="3"/><ellipse cx="100" cy="76" rx="10" ry="58" fill="none" stroke=${C.steelD} stroke-width="3"/><rect x="88" y="116" width="24" height="10" rx="4" fill=${C.steel}/></g>`,
+  cake: () => html`<g><ellipse cx="100" cy="150" rx="70" ry="14" fill=${C.ink} opacity=".1"/><rect x="34" y="84" width="132" height="62" rx="10" fill=${C.steel}/><ellipse cx="100" cy="84" rx="66" ry="18" fill=${C.steelD}/><ellipse cx="100" cy="86" rx="58" ry="14" fill=${C.cream}/><rect x="152" y="104" width="18" height="10" rx="3" fill=${C.pinkD}/></g>`,
+  mixer: () => html`<g><rect x="76" y="26" width="48" height="82" rx="20" fill=${C.pink}/><rect x="86" y="40" width="28" height="12" rx="6" fill=${C.cream}/><circle cx="100" cy="72" r="6" fill=${C.pinkD}/><rect x="88" y="108" width="24" height="26" fill=${C.steel}/>${[-14,14].map(d=>html`<g key=${d}><rect x=${98+d-2} y="130" width="4" height="48" fill=${C.steelD}/><ellipse cx=${100+d} cy="172" rx="14" ry="6" fill="none" stroke=${C.steelD} stroke-width="3"/></g>`)}</g>`,
+  toaster: () => html`<g><ellipse cx="100" cy="164" rx="72" ry="9" fill=${C.ink} opacity=".1"/><rect x="26" y="70" width="148" height="88" rx="28" fill=${C.pink}/><rect x="46" y="76" width="44" height="8" rx="4" fill=${C.pinkD}/><rect x="110" y="76" width="44" height="8" rx="4" fill=${C.pinkD}/><rect x="160" y="100" width="22" height="10" rx="5" fill=${C.steel}/><circle cx="48" cy="120" r="8" fill=${C.cream}/><rect x="70" y="48" width="26" height="28" rx="4" fill=${C.wood}/><rect x="108" y="48" width="26" height="28" rx="4" fill=${C.woodD}/></g>`,
+  kettle: () => html`<g><ellipse cx="96" cy="170" rx="56" ry="8" fill=${C.ink} opacity=".1"/><path d="M52 164 L58 70 Q96 52 134 70 L140 164 Z" fill=${C.steel}/><path d="M58 70 Q96 52 134 70 L136 96 Q96 82 56 96 Z" fill=${C.pink}/><path d="M134 90 Q184 80 170 40 L152 60" fill="none" stroke=${C.steelD} stroke-width="10" stroke-linecap="round"/><path d="M56 96 Q20 90 14 62" fill="none" stroke=${C.steelD} stroke-width="8" stroke-linecap="round"/><rect x="84" y="46" width="24" height="12" rx="6" fill=${C.pinkD}/></g>`,
+  jars: () => html`<g>${[[24,74,44,92],[78,48,44,118],[132,84,44,82]].map(([x,y,w,h],i)=>html`<g key=${i}><rect x=${x} y=${y+12} width=${w} height=${h-12} rx="10" fill=${C.white} stroke=${C.steel} stroke-width="3"/><rect x=${x-3} y=${y} width=${w+6} height="14" rx="5" fill=${C.wood}/><rect x=${x+5} y=${y+h*0.5} width=${w-10} height=${h*0.4} rx="4" fill=${[C.pinkL,C.pink,C.cream][i]}/></g>`)}</g>`,
+  drawer: () => html`<g><rect x="22" y="62" width="156" height="100" rx="8" fill=${C.wood} stroke=${C.woodD} stroke-width="2"/><rect x="34" y="74" width="40" height="76" rx="4" fill=${C.woodD} opacity=".35"/><rect x="82" y="74" width="40" height="34" rx="4" fill=${C.woodD} opacity=".35"/><rect x="82" y="116" width="40" height="34" rx="4" fill=${C.woodD} opacity=".35"/><rect x="130" y="74" width="36" height="76" rx="4" fill=${C.woodD} opacity=".35"/><rect x="48" y="62" width="4" height="60" fill=${C.pinkD} opacity="0"/></g>`,
+  crock: () => html`<g><path d="M58 90 L66 170 L134 170 L142 90 Z" fill=${C.pink}/><rect x="52" y="86" width="96" height="10" rx="5" fill=${C.pinkD}/><rect x="86" y="30" width="8" height="64" rx="4" fill=${C.steel} transform="rotate(-10 90 90)"/><path d="M104 28 Q122 30 118 62 L108 90 L98 88 Q96 50 104 28Z" fill=${C.wood}/><ellipse cx="82" cy="40" rx="14" ry="20" fill="none" stroke=${C.steelD} stroke-width="3" transform="rotate(8 82 40)"/></g>`,
+  apron: () => html`<g><path d="M76 20 L124 20 L132 52 L172 170 L28 170 L68 52 Z" fill=${C.pinkL}/><path d="M76 20 Q100 44 124 20" fill="none" stroke=${C.pinkD} stroke-width="4"/><rect x="66" y="108" width="68" height="40" rx="8" fill=${C.pink}/><path d="M68 52 L40 64 M132 52 L160 64" stroke=${C.pinkD} stroke-width="4"/></g>`,
+  towels: () => html`<g>${[0,1,2].map(i=>html`<g key=${i} transform=${`rotate(${(i-1)*8} 100 110)`}><rect x="50" y=${50+i*10} width="100" height="104" rx="6" fill=${[C.pinkL,C.white,C.pink][i]} stroke=${C.pinkD} stroke-width="1.5"/>${[0,1,2,3].map(j=>html`<line key=${j} x1="58" x2="142" y1=${66+i*10+j*22} y2=${66+i*10+j*22} stroke=${C.pinkD} stroke-width="1" opacity=".5"/>`)}</g>`)}</g>`,
+  mitts: () => html`<g>${[0,1].map(i=>html`<g key=${i} transform=${`translate(${i*52-6} ${i*8}) rotate(${i?8:-8} 100 100)`}><path d="M62 170 L58 90 Q56 60 76 58 Q90 58 90 76 L90 50 Q92 34 104 36 Q116 38 114 54 L116 70 Q124 62 132 70 Q136 82 126 98 L122 170 Z" fill=${[C.pink,C.pinkL][i]} stroke=${C.pinkD} stroke-width="2"/><rect x="60" y="150" width="62" height="22" fill=${C.cream} opacity=".8"/></g>`)}</g>`,
+};
+function ProductArt({ kind, tone, className = '' }) {
+  const Art = ART[kind] || ART.pot;
+  return html`<div className=${'w-full h-full flex items-center justify-center ' + className} style=${{ background: `radial-gradient(circle at 30% 20%, #fff 0%, ${tone || '#FFF1F4'} 75%)` }}>
+    <svg viewBox="0 0 200 200" className="w-[78%] h-[78%]" role="img" aria-hidden="true"><${Art}/></svg></div>`;
+}
+const toneFor = p => (CATEGORIES.find(c => c.id === p.cat) || {}).tone || '#FFF1F4';
+function Icon({ name, size = 20, className = '', fill = 'none', strokeWidth = 1.75 }) {
+  let node = (lucide.icons || {})[name] || [];
+  if (node[0] === 'svg') node = node[2] || [];
+  else if (!Array.isArray(node)) node = node.iconNode || [];
+  node = node.filter(n => Array.isArray(n));
+  return html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill=${fill} stroke="currentColor" strokeWidth=${strokeWidth} strokeLinecap="round" strokeLinejoin="round" className=${className} aria-hidden="true">${node.map(([tag, attrs], i) => React.createElement(tag, { key: i, ...attrs }))}</svg>`;
+}
+// ---- Persistencia segura ----
+const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+// ---- Rutas por hash: #inicio, #catalogo, #catalogo-ollas, #producto-5 ----
+function parseHash() {
+  const h = (location.hash || '').replace('#', '');
+  if (h.startsWith('producto-')) return { page:'producto', id:Number(h.slice(9)) || 0 };
+  if (h.startsWith('catalogo')) { const cat = h.split('-')[1]; return { page:'catalogo', cat: CATEGORIES.some(c => c.id === cat) ? cat : '' }; }
+  if (h === 'ofertas') return { page:'catalogo', cat:'', soloOfertas:true };
+  return { page:'inicio' };
+}
+function useRoute() {
+  const [r, setR] = useState(parseHash());
+  useEffect(() => { const f = () => { setR(parseHash()); window.scrollTo(0, 0); }; window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f); }, []);
+  return r;
+}
+const go = h => { location.hash = h; };
+
+// ---- Estado global: carrito y favoritos ----
+const StoreCtx = React.createContext(null);
+function StoreProvider({ children }) {
+  const [cart, setCart] = useState(() => load('cb-cart', []));      // [{id, qty}]
+  const [favs, setFavs] = useState(() => load('cb-favs', []));      // [id]
+  const [toast, setToast] = useState('');
+  useEffect(() => save('cb-cart', cart), [cart]);
+  useEffect(() => save('cb-favs', favs), [favs]);
+  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(''), 2200); return () => clearTimeout(t); }, [toast]);
+  const api = useMemo(() => ({
+    cart, favs, toast,
+    say: setToast,
+    add: (id, n = 1) => { const p = byId(id); setCart(c => { const it = c.find(x => x.id === id); const q = Math.min(p.stock, (it ? it.qty : 0) + n); return it ? c.map(x => x.id === id ? { ...x, qty:q } : x) : [...c, { id, qty:q }]; }); setToast(p.name + ' se agregó al carrito'); },
+    setQty: (id, q) => setCart(c => q <= 0 ? c.filter(x => x.id !== id) : c.map(x => x.id === id ? { ...x, qty:Math.min(byId(id).stock, q) } : x)),
+    remove: id => setCart(c => c.filter(x => x.id !== id)),
+    clear: () => setCart([]),
+    toggleFav: id => setFavs(f => { const on = f.includes(id); setToast(on ? 'Quitado de favoritos' : 'Guardado en favoritos'); return on ? f.filter(x => x !== id) : [...f, id]; }),
+    count: cart.reduce((s, x) => s + x.qty, 0),
+    total: cart.reduce((s, x) => s + finalPrice(byId(x.id)) * x.qty, 0),
+    saved: cart.reduce((s, x) => s + (byId(x.id).price - finalPrice(byId(x.id))) * x.qty, 0),
+  }), [cart, favs, toast]);
+  return html`<${StoreCtx.Provider} value=${api}>${children}<//>`;
+}
+const useStore = () => React.useContext(StoreCtx);
+
+// ---- Logo original: una brasa con forma de gota sobre un plato ----
+function Logo({ className = '' }) {
+  return html`<a href="#inicio" className=${'inline-flex items-center gap-2 text-tinta ' + className} aria-label="Casa Brasa, ir al inicio">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#F6C9D5"/><path d="M16 5 C21 11 24 14 24 18.5 A8 8 0 0 1 8 18.5 C8 14 11 11 16 5Z" fill="#8A3350"/><path d="M16 14 C18.5 17 19.5 18.6 19.5 20.5 A3.5 3.5 0 0 1 12.5 20.5 C12.5 18.6 13.5 17 16 14Z" fill="#FFF1F4"/></svg>
+    <span className="font-display text-xl tracking-tight leading-none">Casa Brasa<span className="block font-sans text-[9px] uppercase tracking-[.28em] text-vino mt-1">Cocina</span></span></a>`;
+}
+function ProductCard({ p }) {
+  const s = useStore(); const fav = s.favs.includes(p.id);
+  return html`<article className="group relative fade">
+    <a href=${'#producto-' + p.id} className="block" aria-label=${p.name}>
+      <div className="zoom relative aspect-square overflow-hidden bg-gris"><${ProductArt} kind=${p.kind} tone=${toneFor(p)}/>
+        ${p.off > 0 && html`<span className="absolute left-2 top-2 bg-vino text-white text-[11px] font-semibold tracking-wide px-2 py-1">-${p.off}%</span>`}
+        ${p.stock <= 8 && html`<span className="absolute left-2 bottom-2 bg-white/90 text-tinta text-[11px] px-2 py-1">Últimas ${p.stock}</span>`}</div>
+    </a>
+    <button onClick=${() => s.toggleFav(p.id)} aria-pressed=${fav} aria-label=${fav ? 'Quitar de favoritos' : 'Guardar en favoritos'} className="btn absolute right-2 top-2 w-9 h-9 grid place-items-center rounded-full bg-white/90 hover:bg-white text-tinta">
+      <${Icon} name="Heart" size=${18} fill=${fav ? '#8A3350' : 'none'} className=${fav ? 'text-vino' : ''}/></button>
+    <div className="pt-3 flex flex-col gap-1">
+      <p className="text-[11px] uppercase tracking-[.14em] text-tinta/55">${catName(p.cat)}</p>
+      <a href=${'#producto-' + p.id} className="text-[15px] font-medium leading-snug hover:underline underline-offset-4">${p.name}</a>
+      <p className="flex items-baseline gap-2 flex-wrap"><span className="font-semibold">${money(finalPrice(p))}</span>${p.off > 0 && html`<span className="strike text-sm text-tinta/50">${money(p.price)}</span>`}</p>
+      <button onClick=${() => s.add(p.id)} className="btn mt-2 flex items-center justify-center gap-2 border border-tinta text-tinta text-sm font-semibold py-2.5 hover:bg-tinta hover:text-white">
+        <${Icon} name="ShoppingBag" size=${16}/> Agregar al carrito</button>
+    </div></article>`;
+}
+
+function Overlay({ open, onClose, side = 'left', title, children, label }) {
+  useEffect(() => { document.body.classList.toggle('no-scroll', open); const k = e => e.key === 'Escape' && onClose(); if (open) window.addEventListener('keydown', k); return () => { document.body.classList.remove('no-scroll'); window.removeEventListener('keydown', k); }; }, [open]);
+  const pos = side === 'left' ? 'left-0' : 'right-0';
+  const hide = side === 'left' ? '-translate-x-full' : 'translate-x-full';
+  return html`<div className=${'fixed inset-0 z-50 ' + (open ? '' : 'pointer-events-none')} aria-hidden=${!open}>
+    <div onClick=${onClose} className=${'absolute inset-0 bg-tinta/40 transition-opacity duration-300 ' + (open ? 'opacity-100' : 'opacity-0')}></div>
+    <aside role="dialog" aria-label=${label || title} className=${`absolute top-0 ${pos} h-full w-[88%] max-w-md bg-white flex flex-col transition-transform duration-300 ease-out ${open ? 'translate-x-0' : hide}`}>
+      <div className="flex items-center justify-between px-5 h-16 border-b border-gris shrink-0"><h2 className="font-display text-xl">${title}</h2>
+        <button onClick=${onClose} aria-label="Cerrar" className="w-9 h-9 grid place-items-center hover:bg-gris rounded-full"><${Icon} name="X"/></button></div>
+      <div className="flex-1 overflow-y-auto">${open && children}</div></aside></div>`;
+}
+
+function SideMenu({ open, onClose }) {
+  const link = (h, text, sub) => html`<a href=${h} onClick=${onClose} className="flex items-center justify-between px-5 py-4 border-b border-gris hover:bg-fondo transition-colors"><span className=${sub ? 'text-[15px]' : 'font-display text-lg'}>${text}</span><${Icon} name="ChevronRight" size=${16} className="text-tinta/40"/></a>`;
+  return html`<${Overlay} open=${open} onClose=${onClose} side="left" title="Menú" label="Menú principal">
+    <nav>${link('#catalogo', 'Todo el catálogo')}${link('#ofertas', 'Ofertas especiales')}
+      <p className="px-5 pt-6 pb-2 text-[11px] uppercase tracking-[.16em] text-tinta/55">Categorías</p>
+      ${CATEGORIES.map(c => html`<div key=${c.id}>${link('#catalogo-' + c.id, c.name, true)}</div>`)}</nav><//>`;
+}
+
+function SearchOverlay({ open, onClose }) {
+  const [q, setQ] = useState(''); const ref = useRef(null);
+  useEffect(() => { if (open) { setQ(''); setTimeout(() => ref.current && ref.current.focus(), 60); } }, [open]);
+  const res = useMemo(() => q.trim() ? PRODUCTS.filter(p => norm(p.name + ' ' + catName(p.cat)).includes(norm(q.trim()))).slice(0, 6) : [], [q]);
+  const submit = e => { e.preventDefault(); if (!q.trim()) return; window.__q = q.trim(); onClose(); go('catalogo'); window.dispatchEvent(new Event('cb-search')); };
+  return html`<div className=${'fixed inset-0 z-50 transition-opacity duration-200 ' + (open ? 'opacity-100' : 'opacity-0 pointer-events-none')} aria-hidden=${!open}>
+    <div onClick=${onClose} className="absolute inset-0 bg-tinta/40"></div>
+    <div className="relative bg-white shadow-xl"><div className="wrap py-4 max-w-3xl mx-auto">
+      <form onSubmit=${submit} className="flex items-center gap-3 border-b-2 border-tinta pb-2">
+        <${Icon} name="Search"/><input ref=${ref} id="busqueda" value=${q} onChange=${e => setQ(e.target.value)} placeholder="Buscar sartenes, cuchillos, moldes…" className="flex-1 bg-transparent text-lg outline-none" aria-label="Buscar productos"/>
+        <button type="button" onClick=${onClose} aria-label="Cerrar búsqueda" className="w-9 h-9 grid place-items-center"><${Icon} name="X"/></button></form>
+      <ul className="mt-3 max-h-[60vh] overflow-y-auto">${q.trim() && res.length === 0 && html`<li className="py-6 text-tinta/60">No encontramos productos para “${q}”. Probá con otra palabra.</li>`}
+        ${res.map(p => html`<li key=${p.id}><a href=${'#producto-' + p.id} onClick=${onClose} className="flex items-center gap-4 py-2 hover:bg-fondo px-1">
+          <span className="w-14 h-14 shrink-0 overflow-hidden block"><${ProductArt} kind=${p.kind} tone=${toneFor(p)}/></span>
+          <span className="flex-1 min-w-0"><span className="block truncate font-medium">${p.name}</span><span className="text-sm text-tinta/60">${catName(p.cat)}</span></span>
+          <span className="font-semibold">${money(finalPrice(p))}</span></a></li>`)}</ul>
+      ${res.length > 0 && html`<button onClick=${submit} className="btn mt-2 text-sm font-semibold underline underline-offset-4">Ver todos los resultados</button>`}</div></div></div>`;
+}
+
+function CartDrawer({ open, onClose }) {
+  const s = useStore();
+  const rows = s.cart.map(x => ({ ...x, p:byId(x.id) }));
+  return html`<${Overlay} open=${open} onClose=${onClose} side="right" title=${`Carrito (${s.count})`} label="Carrito de compras">
+    ${rows.length === 0 ? html`<div className="p-8 text-center"><${Icon} name="ShoppingBag" size=${40} className="mx-auto text-polvo"/><p className="font-display text-xl mt-4">Tu carrito está vacío</p><p className="text-tinta/60 mt-1">Sumá productos y los vas a ver acá.</p><a href="#catalogo" onClick=${onClose} className="btn inline-block mt-6 bg-tinta text-white px-6 py-3 text-sm font-semibold hover:bg-vino">Ver catálogo</a></div>` :
+    html`<div className="flex flex-col min-h-full"><ul className="flex-1 divide-y divide-gris">${rows.map(({ p, qty }) => html`<li key=${p.id} className="flex gap-4 p-5">
+        <a href=${'#producto-' + p.id} onClick=${onClose} className="w-20 h-20 shrink-0 block overflow-hidden"><${ProductArt} kind=${p.kind} tone=${toneFor(p)}/></a>
+        <div className="flex-1 min-w-0"><div className="flex justify-between gap-2"><p className="font-medium leading-snug">${p.name}</p>
+          <button onClick=${() => s.remove(p.id)} aria-label=${'Eliminar ' + p.name} className="text-tinta/50 hover:text-vino shrink-0"><${Icon} name="Trash2" size=${18}/></button></div>
+          <p className="text-sm mt-1">${money(finalPrice(p))} ${p.off > 0 && html`<span className="strike text-tinta/45 ml-1">${money(p.price)}</span>`}</p>
+          <div className="mt-3 flex items-center justify-between"><div className="inline-flex items-center border border-tinta/25">
+            <button onClick=${() => s.setQty(p.id, qty - 1)} aria-label="Restar uno" className="w-9 h-9 grid place-items-center hover:bg-gris"><${Icon} name="Minus" size=${16}/></button>
+            <span className="w-9 text-center text-sm font-semibold" aria-live="polite">${qty}</span>
+            <button onClick=${() => s.setQty(p.id, qty + 1)} disabled=${qty >= p.stock} aria-label="Sumar uno" className="w-9 h-9 grid place-items-center hover:bg-gris disabled:opacity-30"><${Icon} name="Plus" size=${16}/></button></div>
+            <span className="font-semibold">${money(finalPrice(p) * qty)}</span></div></div></li>`)}</ul>
+      <div className="sticky bottom-0 bg-white border-t border-gris p-5 flex flex-col gap-2">
+        ${s.saved > 0 && html`<p className="flex justify-between text-sm text-vino"><span>Estás ahorrando</span><span>${money(s.saved)}</span></p>`}
+        <p className="flex justify-between text-lg font-semibold"><span>Total</span><span>${money(s.total)}</span></p>
+        <button onClick=${() => { s.clear(); onClose(); s.say('¡Gracias por tu compra! Es una tienda de demostración, no se hizo ningún cobro.'); }} className="btn bg-tinta text-white py-3.5 text-sm font-semibold hover:bg-vino">Finalizar compra</button>
+        <button onClick=${s.clear} className="text-sm text-tinta/60 underline underline-offset-4 py-1">Vaciar carrito</button></div></div>`}<//>`;
+}
+
+function FavsDrawer({ open, onClose }) {
+  const s = useStore(); const items = s.favs.map(byId).filter(Boolean);
+  return html`<${Overlay} open=${open} onClose=${onClose} side="right" title=${`Favoritos (${items.length})`} label="Favoritos">
+    ${items.length === 0 ? html`<div className="p-8 text-center"><${Icon} name="Heart" size=${40} className="mx-auto text-polvo"/><p className="font-display text-xl mt-4">Todavía no guardaste favoritos</p><p className="text-tinta/60 mt-1">Tocá el corazón de un producto para guardarlo.</p></div>` :
+    html`<ul className="divide-y divide-gris">${items.map(p => html`<li key=${p.id} className="flex gap-4 p-5 items-center">
+      <a href=${'#producto-' + p.id} onClick=${onClose} className="w-16 h-16 shrink-0 block overflow-hidden"><${ProductArt} kind=${p.kind} tone=${toneFor(p)}/></a>
+      <div className="flex-1 min-w-0"><p className="font-medium leading-snug">${p.name}</p><p className="text-sm">${money(finalPrice(p))}</p></div>
+      <button onClick=${() => s.add(p.id)} aria-label=${'Agregar ' + p.name + ' al carrito'} className="btn w-10 h-10 grid place-items-center border border-tinta hover:bg-tinta hover:text-white"><${Icon} name="ShoppingBag" size=${16}/></button>
+      <button onClick=${() => s.toggleFav(p.id)} aria-label=${'Quitar ' + p.name} className="w-9 h-9 grid place-items-center text-tinta/50 hover:text-vino"><${Icon} name="X" size=${18}/></button></li>`)}</ul>`}<//>`;
+}
+
+const PROMOS = ['Hasta 50% OFF en productos seleccionados', 'Cuotas sin interés con tarjetas seleccionadas', 'Envío gratis en compras desde $120.000'];
+function Header({ openMenu, openSearch, openCart, openFavs, openUser }) {
+  const s = useStore(); const [i, setI] = useState(0);
+  useEffect(() => { const t = setInterval(() => setI(x => (x + 1) % PROMOS.length), 4500); return () => clearInterval(t); }, []);
+  const badge = n => n > 0 && html`<span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full bg-vino text-white text-[10px] font-bold">${n}</span>`;
+  const ib = 'relative w-10 h-10 grid place-items-center hover:bg-fondo rounded-full transition-colors';
+  return html`<header className="sticky top-0 z-40 bg-white" style=${{ top: 'env(safe-area-inset-top, 0px)' }}>
+    <div className="bg-polvo/50 text-tinta text-[12.5px] text-center h-8 grid place-items-center overflow-hidden"><p key=${i} className="fade font-medium px-4 truncate">${PROMOS[i]}</p></div>
+    <div className="border-b border-gris"><div className="wrap h-16 grid grid-cols-3 items-center">
+      <div className="flex items-center gap-1"><button onClick=${openMenu} aria-label="Abrir menú" className=${ib}><${Icon} name="Menu"/></button>
+        <button onClick=${openSearch} aria-label="Buscar" className=${ib + ' md:hidden'}><${Icon} name="Search"/></button>
+        <button onClick=${openSearch} className="hidden md:flex items-center gap-2 bg-gris hover:bg-fondo transition-colors px-4 h-10 text-sm text-tinta/60 w-56"><${Icon} name="Search" size=${16}/> Buscar productos</button></div>
+      <div className="justify-self-center"><${Logo}/></div>
+      <div className="flex items-center justify-end gap-0.5">
+        <button onClick=${openUser} aria-label="Cuenta" className=${ib}><${Icon} name="User"/></button>
+        <button onClick=${openFavs} aria-label=${`Favoritos, ${s.favs.length}`} className=${ib}><${Icon} name="Heart"/>${badge(s.favs.length)}</button>
+        <button onClick=${openCart} aria-label=${`Carrito, ${s.count} productos`} className=${ib}><${Icon} name="ShoppingBag"/>${badge(s.count)}</button></div></div></div></header>`;
+}
+function SectionTitle({ title, sub, href, cta }) {
+  return html`<div className="flex items-end justify-between gap-4 mb-6"><div><h2 className="font-display text-2xl md:text-3xl tracking-tight text-balance">${title}</h2>${sub && html`<p className="text-tinta/60 mt-1 text-sm">${sub}</p>`}</div>
+    ${href && html`<a href=${href} className="text-sm font-semibold underline underline-offset-4 shrink-0 hover:text-vino">${cta || 'Ver todo'}</a>`}</div>`;
+}
+
+function Home() {
+  const dest = PRODUCTS.filter(p => [4, 5, 7, 13, 16, 19, 21, 1].includes(p.id));
+  const ofertas = [...PRODUCTS].filter(p => p.off >= 25).sort((a, b) => b.off - a.off).slice(0, 4);
+  const cats = CATEGORIES.map((c, i) => ({ ...c, kind: ['spatula', 'pan', 'knife', 'whisk', 'mixer', 'jars', 'apron'][i] }));
+  const span = ['col-span-2 md:col-span-2 md:row-span-2', '', '', '', '', '', 'col-span-2 md:col-span-1'];
+  return html`<main>
+    <!-- A. Banner promocional -->
+    <section className="bg-rosa"><div className="wrap py-10 md:py-14 grid md:grid-cols-[1.1fr_.9fr] gap-8 items-center">
+      <div><p className="text-[11px] uppercase tracking-[.22em] text-vino font-semibold">Promoción de temporada</p>
+        <h1 className="font-display text-4xl md:text-6xl tracking-tight leading-[1.05] mt-3 text-balance">¡Renová tu cocina!</h1>
+        <p className="text-lg mt-4 max-w-md">Descuentos de hasta el 50% en productos seleccionados.</p>
+        <div className="flex flex-wrap gap-3 mt-7"><a href="#ofertas" className="btn bg-tinta text-white px-7 py-3.5 text-sm font-semibold hover:bg-vino">Ver ofertas</a>
+          <a href="#catalogo" className="btn border border-tinta px-7 py-3.5 text-sm font-semibold hover:bg-white">Explorar catálogo</a></div></div>
+      <div className="grid grid-cols-3 gap-3">${[5, 13, 16].map((id, i) => { const p = byId(id); return html`<a key=${id} href=${'#producto-' + id} className=${'group block ' + (i === 1 ? 'mt-6' : '')}><div className="zoom aspect-[3/4] overflow-hidden bg-white"><${ProductArt} kind=${p.kind} tone="#FFF1F4"/></div></a>`; })}</div></div></section>
+
+    <!-- B. Categorías -->
+    <section className="wrap py-12 md:py-16"><${SectionTitle} title="Comprá por categoría" sub="Siete espacios para equipar toda tu cocina."/>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:auto-rows-[220px]">${cats.map((c, i) => html`<a key=${c.id} href=${'#catalogo-' + c.id} className=${'group relative overflow-hidden block min-h-[170px] ' + span[i]} style=${{ background: c.tone }}>
+        <div className="zoom absolute inset-0"><${ProductArt} kind=${c.kind} tone=${c.tone}/></div>
+        <div className="absolute inset-x-0 bottom-0 p-3 md:p-4 bg-gradient-to-t from-white/95 via-white/70 to-transparent"><p className="font-display text-base md:text-lg leading-tight">${c.name}</p>
+          <span className="inline-flex items-center gap-1 text-xs font-semibold mt-1 group-hover:gap-2 transition-all">Ver productos <${Icon} name="ArrowRight" size=${14}/></span></div></a>`)}</div></section>
+
+    <!-- C. Banner principal -->
+    <section className="bg-fondo"><div className="wrap py-12 md:py-0 grid md:grid-cols-2 gap-8 items-center">
+      <div className="md:py-20 order-2 md:order-1"><p className="text-[11px] uppercase tracking-[.22em] text-vino font-semibold">Casa Brasa Cocina</p>
+        <h2 className="font-display text-4xl md:text-5xl tracking-tight mt-3 leading-tight text-balance">Todo lo que tu cocina necesita</h2>
+        <p className="mt-4 text-tinta/70 max-w-md">Utensilios pensados para durar, en tonos suaves que se llevan bien con cualquier mesada.</p>
+        <a href="#catalogo" className="btn inline-flex items-center gap-2 mt-7 bg-tinta text-white px-8 py-4 text-sm font-semibold hover:bg-vino">Comprar ahora <${Icon} name="ArrowRight" size=${16}/></a></div>
+      <div className="order-1 md:order-2 relative aspect-[5/4] md:aspect-auto md:h-[460px] overflow-hidden" style=${{ background: 'linear-gradient(160deg,#fff,#F6C9D5)' }}>
+        <svg viewBox="0 0 400 320" className="w-full h-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect y="236" width="400" height="84" fill="#fff"/><rect y="232" width="400" height="8" fill="#E8A9BA"/><rect x="30" y="40" width="120" height="70" fill="#fff" opacity=".7"/><rect x="170" y="40" width="200" height="70" fill="#fff" opacity=".55"/>
+          <g transform="translate(40 120) scale(.9)"><${ART.pot}/></g><g transform="translate(150 150) scale(.7)"><${ART.jars}/></g><g transform="translate(230 130) scale(.85)"><${ART.mixer}/></g><g transform="translate(300 146) scale(.8)"><${ART.board}/></g></svg></div></div></section>
+
+    <!-- D. Destacados -->
+    <section className="wrap py-12 md:py-16"><${SectionTitle} title="Los favoritos de tu cocina" sub="Lo que más eligen nuestros clientes." href="#catalogo" cta="Ver catálogo"/>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-8">${dest.map(p => html`<${ProductCard} key=${p.id} p=${p}/>`)}</div></section>
+
+    <!-- E. Inspiración -->
+    <section className="bg-gris"><div className="wrap py-12 md:py-16"><${SectionTitle} title="Inspirate para cocinar" sub="Tres ambientes armados con productos de la tienda."/>
+      <div className="grid md:grid-cols-3 gap-6">${INSPIRATION.map(l => html`<article key=${l.id} className="bg-white flex flex-col">
+        <div className="relative aspect-[4/3] overflow-hidden" style=${{ background: l.tone }}><div className="absolute inset-0 grid grid-cols-3 items-end px-3 pb-3 gap-1">${l.items.map(id => html`<a key=${id} href=${'#producto-' + id} aria-label=${byId(id).name} className="group block"><div className="zoom aspect-square overflow-hidden"><${ProductArt} kind=${byId(id).kind} tone=${l.tone}/></div></a>`)}</div></div>
+        <div className="p-5 flex-1 flex flex-col"><h3 className="font-display text-xl">${l.title}</h3><p className="text-sm text-tinta/65 mt-1">${l.text}</p>
+          <ul className="mt-4 flex flex-col gap-1.5 text-sm">${l.items.map(id => html`<li key=${id}><a href=${'#producto-' + id} className="flex justify-between gap-3 py-1.5 border-b border-gris hover:text-vino"><span className="truncate">${byId(id).name}</span><span className="font-semibold shrink-0">${money(finalPrice(byId(id)))}</span></a></li>`)}</ul></div></article>`)}</div></div></section>
+
+    <!-- F. Ofertas -->
+    <section className="wrap py-12 md:py-16"><${SectionTitle} title="Ofertas especiales" sub="Los descuentos más grandes de la semana." href="#ofertas" cta="Ver todas las ofertas"/>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-8">${ofertas.map(p => html`<${ProductCard} key=${p.id} p=${p}/>`)}</div></section>
+  </main>`;
+}
+function Catalog({ route }) {
+  const [cat, setCat] = useState(route.cat || '');
+  const [q, setQ] = useState(window.__q || '');
+  const [sort, setSort] = useState('relevancia');
+  const [onlyOff, setOnlyOff] = useState(!!route.soloOfertas);
+  const [filters, setFilters] = useState(false);
+  useEffect(() => { setCat(route.cat || ''); setOnlyOff(!!route.soloOfertas); }, [route.cat, route.soloOfertas]);
+  useEffect(() => { const f = () => setQ(window.__q || ''); window.addEventListener('cb-search', f); return () => window.removeEventListener('cb-search', f); }, []);
+  useEffect(() => () => { window.__q = ''; }, []);
+  const list = useMemo(() => {
+    let r = PRODUCTS.filter(p => (!cat || p.cat === cat) && (!onlyOff || p.off > 0) && (!q.trim() || norm(p.name + ' ' + catName(p.cat)).includes(norm(q.trim()))));
+    if (sort === 'menor') r = [...r].sort((a, b) => finalPrice(a) - finalPrice(b));
+    if (sort === 'mayor') r = [...r].sort((a, b) => finalPrice(b) - finalPrice(a));
+    if (sort === 'descuento') r = [...r].sort((a, b) => b.off - a.off);
+    return r;
+  }, [cat, q, sort, onlyOff]);
+  const pick = id => { setCat(id); history.replaceState(null, '', id ? '#catalogo-' + id : '#catalogo'); };
+  const chip = (id, text) => html`<button key=${id} onClick=${() => pick(id)} aria-pressed=${cat === id} className=${'btn text-sm px-4 py-2 border whitespace-nowrap ' + (cat === id ? 'bg-tinta text-white border-tinta' : 'border-tinta/25 hover:border-tinta')}>${text}</button>`;
+  const title = onlyOff && !cat ? 'Ofertas especiales' : cat ? catName(cat) : 'Catálogo';
+  return html`<main className="wrap py-8 md:py-12">
+    <nav className="text-sm text-tinta/60 mb-4" aria-label="Ruta"><a href="#inicio" className="hover:underline">Inicio</a> / <span className="text-tinta">${title}</span></nav>
+    <h1 className="font-display text-3xl md:text-4xl tracking-tight">${title}</h1><p className="text-tinta/60 mt-1">${list.length} ${list.length === 1 ? 'producto' : 'productos'}</p>
+    <div className="mt-6 flex flex-col gap-4">
+      <div className="flex gap-2 overflow-x-auto pb-1 -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap">${chip('', 'Todas')}${CATEGORIES.map(c => chip(c.id, c.name))}</div>
+      <div className="flex flex-col md:flex-row gap-3 md:items-center">
+        <label className="flex items-center gap-2 bg-gris px-4 h-11 md:w-80"><${Icon} name="Search" size=${16}/><input id="filtro-nombre" value=${q} onChange=${e => setQ(e.target.value)} placeholder="Buscar por nombre" aria-label="Buscar por nombre" className="bg-transparent outline-none flex-1 text-sm"/>${q && html`<button onClick=${() => setQ('')} aria-label="Borrar búsqueda"><${Icon} name="X" size=${16}/></button>`}</label>
+        <label className="flex items-center gap-2 text-sm cursor-pointer select-none"><input id="solo-ofertas" type="checkbox" checked=${onlyOff} onChange=${e => setOnlyOff(e.target.checked)} className="w-4 h-4 accent-vino"/> Solo con descuento</label>
+        <label className="md:ml-auto flex items-center gap-2 text-sm">Ordenar por <select id="orden" value=${sort} onChange=${e => setSort(e.target.value)} className="border border-tinta/25 bg-white h-11 px-3 text-sm">
+          <option value="relevancia">Relevancia</option><option value="menor">Precio: menor a mayor</option><option value="mayor">Precio: mayor a menor</option><option value="descuento">Mayor descuento</option></select></label></div></div>
+    ${list.length === 0 ? html`<div className="py-20 text-center"><p className="font-display text-2xl">No hay productos con esos filtros</p><button onClick=${() => { setQ(''); pick(''); setOnlyOff(false); setSort('relevancia'); }} className="btn mt-5 bg-tinta text-white px-6 py-3 text-sm font-semibold hover:bg-vino">Limpiar filtros</button></div>` :
+      html`<div className="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8">${list.map(p => html`<${ProductCard} key=${p.id} p=${p}/>`)}</div>`}</main>`;
+}
+
+function ProductPage({ id }) {
+  const s = useStore(); const p = byId(id); const [qty, setQty] = useState(1); const [view, setView] = useState(0);
+  useEffect(() => { setQty(1); setView(0); }, [id]);
+  if (!p) return html`<main className="wrap py-24 text-center"><h1 className="font-display text-3xl">No encontramos ese producto</h1><a href="#catalogo" className="btn inline-block mt-6 bg-tinta text-white px-6 py-3 text-sm font-semibold">Volver al catálogo</a></main>`;
+  const fav = s.favs.includes(p.id); const rel = PRODUCTS.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 4);
+  const tones = [toneFor(p), '#FFF1F4', '#F2F2F2'];
+  const stockMsg = p.stock <= 8 ? `Quedan ${p.stock} unidades` : 'En stock';
+  return html`<main className="wrap py-8 md:py-12">
+    <nav className="text-sm text-tinta/60 mb-6" aria-label="Ruta"><a href="#inicio" className="hover:underline">Inicio</a> / <a href=${'#catalogo-' + p.cat} className="hover:underline">${catName(p.cat)}</a> / <span className="text-tinta">${p.name}</span></nav>
+    <div className="grid md:grid-cols-2 gap-8 lg:gap-14">
+      <div className="flex flex-col gap-3 min-w-0"><div className="aspect-square overflow-hidden bg-gris relative fade" key=${view}><${ProductArt} kind=${p.kind} tone=${tones[view]}/>${p.off > 0 && html`<span className="absolute left-3 top-3 bg-vino text-white text-xs font-semibold px-2.5 py-1.5">-${p.off}%</span>`}</div>
+        <div className="grid grid-cols-3 gap-3">${tones.map((t, i) => html`<button key=${i} onClick=${() => setView(i)} aria-label=${'Ver imagen ' + (i + 1)} aria-pressed=${view === i} className=${'aspect-square overflow-hidden border-2 ' + (view === i ? 'border-tinta' : 'border-transparent')}><${ProductArt} kind=${p.kind} tone=${t}/></button>`)}</div></div>
+      <div className="min-w-0 md:pt-4"><p className="text-[11px] uppercase tracking-[.16em] text-vino font-semibold">${catName(p.cat)}</p>
+        <h1 className="font-display text-3xl md:text-4xl tracking-tight mt-2 text-balance">${p.name}</h1>
+        <p className="mt-4 flex items-baseline gap-3 flex-wrap"><span className="text-3xl font-semibold">${money(finalPrice(p))}</span>${p.off > 0 && html`<span className="strike text-tinta/50 text-lg">${money(p.price)}</span><span className="text-vino font-semibold">${p.off}% OFF</span>`}</p>
+        <p className="text-sm text-tinta/60 mt-1">3 cuotas sin interés de ${money(finalPrice(p) / 3)}</p>
+        <p className="mt-6 leading-relaxed text-tinta/80 max-w-prose">${p.desc}</p>
+        <p className=${'mt-5 inline-flex items-center gap-2 text-sm font-medium ' + (p.stock <= 8 ? 'text-vino' : 'text-tinta')}><${Icon} name="PackageCheck" size=${18}/> ${stockMsg}</p>
+        <div className="mt-6 flex flex-wrap gap-3 items-center"><div className="inline-flex items-center border border-tinta/30 h-12">
+          <button onClick=${() => setQty(q => Math.max(1, q - 1))} aria-label="Restar uno" className="w-11 h-full grid place-items-center hover:bg-gris"><${Icon} name="Minus" size=${16}/></button>
+          <span className="w-10 text-center font-semibold" aria-live="polite">${qty}</span>
+          <button onClick=${() => setQty(q => Math.min(p.stock, q + 1))} aria-label="Sumar uno" className="w-11 h-full grid place-items-center hover:bg-gris"><${Icon} name="Plus" size=${16}/></button></div>
+          <button onClick=${() => s.add(p.id, qty)} className="btn flex-1 min-w-[180px] h-12 bg-tinta text-white font-semibold text-sm hover:bg-vino flex items-center justify-center gap-2"><${Icon} name="ShoppingBag" size=${18}/> Agregar al carrito</button>
+          <button onClick=${() => s.toggleFav(p.id)} aria-pressed=${fav} aria-label=${fav ? 'Quitar de favoritos' : 'Guardar en favoritos'} className="btn w-12 h-12 grid place-items-center border border-tinta/30 hover:border-tinta"><${Icon} name="Heart" fill=${fav ? '#8A3350' : 'none'} className=${fav ? 'text-vino' : ''}/></button></div>
+        <h2 className="font-display text-xl mt-10 mb-3">Características</h2>
+        <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2">${p.feats.map(f => html`<li key=${f} className="flex gap-2 text-sm py-2 border-b border-gris"><${Icon} name="Check" size=${16} className="text-vino mt-0.5 shrink-0"/>${f}</li>`)}</ul>
+        <ul className="mt-8 grid gap-3 text-sm text-tinta/70"><li className="flex gap-3"><${Icon} name="Truck" size=${18}/>Envío gratis desde $120.000</li><li className="flex gap-3"><${Icon} name="RotateCcw" size=${18}/>30 días para cambios y devoluciones</li></ul></div></div>
+    ${rel.length > 0 && html`<section className="mt-16"><${SectionTitle} title="También te puede gustar" href=${'#catalogo-' + p.cat} cta="Ver categoría"/><div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-8">${rel.map(x => html`<${ProductCard} key=${x.id} p=${x}/>`)}</div></section>`}</main>`;
+}
+
+function Footer() {
+  const [mail, setMail] = useState(''); const [ok, setOk] = useState(false);
+  return html`<footer className="bg-fondo mt-8"><div className="wrap py-12 grid md:grid-cols-[1.2fr_1fr_1fr] gap-10">
+    <div><${Logo}/><p className="text-sm text-tinta/65 mt-4 max-w-xs">Utensilios, accesorios y electrodomésticos para cocinar con gusto todos los días.</p>
+      <form onSubmit=${e => { e.preventDefault(); if (mail.includes('@')) { setOk(true); setMail(''); } }} className="mt-6 flex max-w-sm"><label className="sr-only" htmlFor="newsletter">Tu email</label>
+        <input id="newsletter" value=${mail} onChange=${e => { setMail(e.target.value); setOk(false); }} placeholder="Tu email" type="email" className="flex-1 min-w-0 border border-tinta/25 bg-white px-4 h-11 text-sm"/><button className="btn bg-tinta text-white px-5 text-sm font-semibold hover:bg-vino">Suscribirme</button></form>
+      ${ok && html`<p className="text-sm text-vino mt-2">¡Listo! Te vamos a avisar de las próximas ofertas.</p>`}</div>
+    <div><h2 className="font-display text-lg mb-3">Categorías</h2><ul className="grid gap-2 text-sm">${CATEGORIES.map(c => html`<li key=${c.id}><a href=${'#catalogo-' + c.id} className="hover:underline">${c.name}</a></li>`)}</ul></div>
+    <div><h2 className="font-display text-lg mb-3">Tienda</h2><ul className="grid gap-2 text-sm"><li><a href="#catalogo" className="hover:underline">Todo el catálogo</a></li><li><a href="#ofertas" className="hover:underline">Ofertas especiales</a></li></ul>
+      <p className="text-xs text-tinta/55 mt-6 max-w-xs">Casa Brasa es una tienda de demostración. Los productos son ilustraciones y los precios son de ejemplo.</p></div></div></footer>`;
+}
+function UserDrawer({ open, onClose }) {
+  const s = useStore(); const [user, setUser] = useState(() => load('cb-user', null));
+  const [name, setName] = useState(''); const [mail, setMail] = useState('');
+  const submit = e => { e.preventDefault(); if (!name.trim() || !mail.includes('@')) return; const u = { name: name.trim(), mail: mail.trim() }; save('cb-user', u); setUser(u); s.say('Hola, ' + u.name); };
+  const out = () => { save('cb-user', null); setUser(null); setName(''); setMail(''); };
+  return html`<${Overlay} open=${open} onClose=${onClose} side="right" title=${user ? 'Mi cuenta' : 'Ingresar'} label="Cuenta">
+    ${user ? html`<div className="p-6"><p className="font-display text-2xl">Hola, ${user.name}</p><p className="text-sm text-tinta/60 mt-1">${user.mail}</p>
+      <div className="mt-6 grid gap-3"><button onClick=${() => { onClose(); window.dispatchEvent(new Event('cb-open-favs')); }} className="btn border border-tinta py-3 text-sm font-semibold hover:bg-tinta hover:text-white">Ver mis favoritos (${s.favs.length})</button>
+        <button onClick=${out} className="text-sm underline underline-offset-4 text-tinta/70">Cerrar sesión</button></div></div>` :
+    html`<form onSubmit=${submit} className="p-6 grid gap-4"><p className="text-sm text-tinta/70">Creá tu cuenta para guardar tu nombre en este dispositivo. En esta demostración los datos no salen de tu navegador.</p>
+      <label className="grid gap-1 text-sm font-medium" htmlFor="u-nombre">Nombre<input id="u-nombre" value=${name} onChange=${e => setName(e.target.value)} className="border border-tinta/25 h-11 px-3 font-normal" autoComplete="given-name"/></label>
+      <label className="grid gap-1 text-sm font-medium" htmlFor="u-mail">Email<input id="u-mail" type="email" value=${mail} onChange=${e => setMail(e.target.value)} className="border border-tinta/25 h-11 px-3 font-normal" autoComplete="email"/></label>
+      <button className="btn bg-tinta text-white py-3.5 text-sm font-semibold hover:bg-vino">Ingresar</button></form>`}<//>`;
+}
+
+function Shell() {
+  const route = useRoute(); const s = useStore();
+  const [panel, setPanel] = useState('');
+  const close = () => setPanel('');
+  useEffect(() => { close(); }, [route.page, route.id, route.cat]);
+  useEffect(() => { const f = () => setPanel('favs'); window.addEventListener('cb-open-favs', f); return () => window.removeEventListener('cb-open-favs', f); }, []);
+  const page = route.page === 'producto' ? html`<${ProductPage} id=${route.id}/>` : route.page === 'catalogo' ? html`<${Catalog} route=${route}/>` : html`<${Home}/>`;
+  return html`<div className="min-h-screen flex flex-col"><${Header} openMenu=${() => setPanel('menu')} openSearch=${() => setPanel('search')} openCart=${() => setPanel('cart')} openFavs=${() => setPanel('favs')} openUser=${() => setPanel('user')}/>
+    <div className="flex-1" key=${route.page + (route.id || '')}>${page}</div><${Footer}/>
+    <${SideMenu} open=${panel === 'menu'} onClose=${close}/><${SearchOverlay} open=${panel === 'search'} onClose=${close}/>
+    <${CartDrawer} open=${panel === 'cart'} onClose=${close}/><${FavsDrawer} open=${panel === 'favs'} onClose=${close}/><${UserDrawer} open=${panel === 'user'} onClose=${close}/>
+    <div role="status" aria-live="polite" className=${'fixed left-1/2 -translate-x-1/2 z-[60] bg-tinta text-white text-sm px-5 py-3 max-w-[92vw] text-center transition-all duration-300 ' + (s.toast ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none')} style=${{ bottom: 'calc(20px + env(safe-area-inset-bottom, 0px))' }}>${s.toast}</div></div>`;
+}
+class Boundary extends React.Component {
+  constructor(p) { super(p); this.state = { err: null }; }
+  static getDerivedStateFromError(err) { return { err }; }
+  render() { return this.state.err ? React.createElement('pre', { style: { whiteSpace: 'pre-wrap', padding: 16, font: '12px monospace', background: '#fff3cd' } }, 'Error de la tienda: ' + (this.state.err.stack || this.state.err.message || this.state.err)) : this.props.children; }
+}
+try {
+  ReactDOM.createRoot(document.getElementById('root')).render(html`<${Boundary}><${StoreProvider}><${Shell}/><//><//>`);
+} catch (e) { document.getElementById('root').textContent = 'Error al iniciar: ' + (e.stack || e.message); }
+</script>
+
+</body></html>
